@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .search-box {
+            display: flex;
+            align-items: center;
+            background: #00bfff;
+            border-radius: 25px;
+            padding: 5px 10px;
+            width: fit-content;
+        }
+
+        .search-input {
+            border: none;
+            outline: none;
+            background: transparent;
+            font-size: 16px;
+            color: #1e272e;
+            padding: 8px;
+            width: 0;
+            transition: width 0.4s ease;
+        }
+
+        .search-button {
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            font-size: 22px;
+            color: #1e272e;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .search-box.active .search-input {
+            width: 200px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="search-box">
+        <input type="text" class="search-input" placeholder="Buscar..." />
+        <button class="search-button">
+            <ion-icon name="search-outline"></ion-icon>
+        </button>
+    </div>
+
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+    <script>
+        const searchBox = document.querySelector('.search-box');
+        const searchInput = document.querySelector('.search-input');
+        const searchButton = document.querySelector('.search-button');
+
+        searchButton.addEventListener('click', () => {
+            searchBox.classList.toggle('active');
+            searchInput.focus();
+        });
+
+    </script>
+</body>
+
+</html>
